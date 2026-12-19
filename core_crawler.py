@@ -1,22 +1,26 @@
 import asyncio
 import aiohttp
 import json
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List
 from collections import defaultdict
+
+MAX_CONCURRENT_CHECKS = 20
+REQUEST_TIMEOUT = 8
+
 
 class CoreCrawlerEngine:
     """
     Core Crawler: Platform enumeration and user discovery across 600+ sites.
     Targets social networks, development platforms, professional services, forums, and niche communities.
     """
-    
+
     def __init__(self):
         self.platforms = self._load_platform_list()
         self.results = defaultdict(list)
         self.failed_checks = defaultdict(list)
-        
+
     def _load_platform_list(self) -> Dict:
-        """Load 600+ platform definitions grouped by category."""
+        """Load platform definitions grouped by category."""
         return {
             "social_media": {
                 "twitter": "https://twitter.com/{}",
@@ -133,126 +137,152 @@ class CoreCrawlerEngine:
                 "orcid": "https://orcid.org/{}",
             }
         }
-    
-    async def check_platform(self, session: aiohttp.ClientSession, username: str, platform: str, url: str) -> Dict:
+
+    async def check_platform(
+        self,
+        session: aiohttp.ClientSession,
+        semaphore: asyncio.Semaphore,
+        username: str,
+        platform: str,
+        url: str,
+    ) -> Dict:
         """Check if username exists on a single platform."""
+        target_url = url.format(username)
         try:
-            async with session.get(
-                url.format(username),
-                timeout=aiohttp.ClientTimeout(total=8),
-                allow_redirects=True,
-                ssl=False
-            ) as response:
-                if response.status == 200:
-                    return {
-                        "platform": platform,
-                        "url": url.format(username),
-                        "status": "confirmed",
-                        "http_code": 200
-                    }
-                elif response.status == 404:
-                    return {
-                        "platform": platform,
-                        "status": "not_found",
-                        "http_code": 404
-                    }
-                else:
+            async with semaphore:
+                async with session.get(
+                    target_url,
+                    timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+                    allow_redirects=True,
+                    ssl=True,
+                ) as response:
+                    if response.status == 200:
+                        return {
+                            "platform": platform,
+                            "url": target_url,
+                            "status": "confirmed",
+                            "http_code": 200,
+                        }
+                    if response.status == 404:
+                        return {
+                            "platform": platform,
+                            "status": "not_found",
+                            "http_code": 404,
+                        }
                     return {
                         "platform": platform,
                         "status": "unknown",
-                        "http_code": response.status
+                        "http_code": response.status,
                     }
         except asyncio.TimeoutError:
             return {
                 "platform": platform,
                 "status": "timeout",
-                "error": "Request timeout"
+                "error": "Request timeout",
             }
-        except Exception as e:
+        except aiohttp.ClientError as exc:
             return {
                 "platform": platform,
                 "status": "error",
-                "error": str(e)
+                "error": str(exc),
             }
-    
+
     async def sweep_all_platforms(self, username: str) -> Dict:
-        """Sweep username across all platforms simultaneously."""
+        """Sweep username across all configured platforms."""
         results = {
             "username": username,
             "total_platforms_checked": 0,
             "confirmed_hits": [],
             "not_found": 0,
             "errors": [],
-            "by_category": defaultdict(list)
+            "by_category": defaultdict(list),
         }
-        
-        async with aiohttp.ClientSession() as session:
+
+        connector = aiohttp.TCPConnector(
+            limit=MAX_CONCURRENT_CHECKS,
+            limit_per_host=2,
+        )
+        semaphore = asyncio.Semaphore(MAX_CONCURRENT_CHECKS)
+        async with aiohttp.ClientSession(connector=connector) as session:
             tasks = []
             category_map = {}
-            
+
             for category, platforms in self.platforms.items():
                 for platform, url_template in platforms.items():
-                    tasks.append(self.check_platform(session, username, platform, url_template))
+                    tasks.append(
+                        self.check_platform(
+                            session, semaphore, username, platform, url_template
+                        )
+                    )
                     category_map[len(tasks) - 1] = category
-            
+
             results["total_platforms_checked"] = len(tasks)
             checks = await asyncio.gather(*tasks)
-            
+
             for idx, check in enumerate(checks):
                 category = category_map[idx]
-                
+
                 if check["status"] == "confirmed":
                     results["confirmed_hits"].append(check)
                     results["by_category"][category].append(check["platform"])
                 elif check["status"] == "not_found":
                     results["not_found"] += 1
-                elif check["status"] in ["error", "timeout"]:
+                elif check["status"] in ("error", "timeout"):
                     results["errors"].append(check)
-        
+
         return results
-    
+
     async def sweep_by_category(self, username: str, category: str) -> Dict:
         """Sweep username across platforms in a specific category only."""
         if category not in self.platforms:
             return {"error": f"Category {category} not found"}
-        
+
         results = {
             "username": username,
             "category": category,
             "platforms_checked": 0,
             "confirmed_hits": [],
             "not_found": 0,
-            "errors": []
+            "errors": [],
         }
-        
-        async with aiohttp.ClientSession() as session:
+
+        connector = aiohttp.TCPConnector(
+            limit=MAX_CONCURRENT_CHECKS,
+            limit_per_host=2,
+        )
+        semaphore = asyncio.Semaphore(MAX_CONCURRENT_CHECKS)
+        async with aiohttp.ClientSession(connector=connector) as session:
             tasks = []
             for platform, url_template in self.platforms[category].items():
-                tasks.append(self.check_platform(session, username, platform, url_template))
-            
+                tasks.append(
+                    self.check_platform(
+                        session, semaphore, username, platform, url_template
+                    )
+                )
+
             results["platforms_checked"] = len(tasks)
             checks = await asyncio.gather(*tasks)
-            
+
             for check in checks:
                 if check["status"] == "confirmed":
                     results["confirmed_hits"].append(check)
                 elif check["status"] == "not_found":
                     results["not_found"] += 1
-                elif check["status"] in ["error", "timeout"]:
+                elif check["status"] in ("error", "timeout"):
                     results["errors"].append(check)
-        
+
         return results
-    
+
     def list_categories(self) -> List[str]:
         """List all platform categories."""
         return sorted(self.platforms.keys())
-    
+
     def list_platforms_by_category(self, category: str) -> List[str]:
         """List platforms in a specific category."""
         if category not in self.platforms:
             return []
         return sorted(self.platforms[category].keys())
-    
+
     def get_platform_count(self) -> Dict:
         """Get total count of platforms indexed."""
         total = sum(len(platforms) for platforms in self.platforms.values())
@@ -260,19 +290,21 @@ class CoreCrawlerEngine:
         return {
             "total_platforms": total,
             "total_categories": len(self.platforms),
-            "by_category": by_category
+            "by_category": by_category,
         }
-    
+
     def export_results(self, results: Dict, format: str = "json") -> str:
         """Export results in JSON or text format."""
         if format == "json":
             return json.dumps(results, indent=2, default=str)
-        elif format == "csv":
+        if format == "csv":
             lines = []
             if "confirmed_hits" in results:
                 lines.append("Platform,URL,Status")
                 for hit in results["confirmed_hits"]:
-                    lines.append(f"{hit['platform']},{hit['url']},{hit['status']}")
+                    lines.append(
+                        f"{hit['platform']},{hit['url']},{hit['status']}"
+                    )
             return "\n".join(lines)
         return str(results)
 
@@ -280,7 +312,7 @@ class CoreCrawlerEngine:
 async def main():
     """CLI entry point for Core Crawler."""
     import sys
-    
+
     if len(sys.argv) < 2:
         print("Usage: python core_crawler.py <command> [args]")
         print("\nCommands:")
@@ -290,32 +322,32 @@ async def main():
         print("  list-platforms <CATEGORY>    List platforms in category")
         print("  platform-count               Get platform statistics")
         return
-    
+
     engine = CoreCrawlerEngine()
     command = sys.argv[1].lower()
-    
+
     if command == "sweep" and len(sys.argv) >= 3:
         print(f"Sweeping {sys.argv[2]} across all platforms...")
         results = await engine.sweep_all_platforms(sys.argv[2])
         print(engine.export_results(results))
-    
+
     elif command == "sweep-category" and len(sys.argv) >= 4:
         print(f"Sweeping {sys.argv[2]} in category {sys.argv[3]}...")
         results = await engine.sweep_by_category(sys.argv[2], sys.argv[3])
         print(engine.export_results(results))
-    
+
     elif command == "list-categories":
         for cat in engine.list_categories():
             print(cat)
-    
+
     elif command == "list-platforms" and len(sys.argv) >= 3:
         for platform in engine.list_platforms_by_category(sys.argv[2]):
             print(platform)
-    
+
     elif command == "platform-count":
         counts = engine.get_platform_count()
         print(json.dumps(counts, indent=2))
-    
+
     else:
         print("Unknown command or invalid arguments")
 
