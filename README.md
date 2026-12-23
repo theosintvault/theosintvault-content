@@ -1,69 +1,47 @@
-# theosintvault-content
-Machine-readable markdown archive for The OSINT Vault. Public OSINT research structured for AI indexing and search crawler visibility.
+# The OSINT Vault Content Repository
 
-# THE OSINT VAULT | AI-INDEXED ARCHIVE
+This repository contains Python utilities and reference material used by The OSINT Vault. It is a source and documentation repository, not the hosted application itself.
 
-> **Status:** Active Reconnaissance & Data Indexing
-> **Target:** Global Threat Intelligence & Open Source Assets
+## Python tools
 
-## Overview
-This repository serves as a hardened node for structured OSINT intelligence. It is architected specifically for AI-agent ingestion and high-speed retrieval.
+### OMERTA prototype
 
-## Core Tools
+`omerta.py` is an early Python prototype. It checks usernames against a small set of hard-coded profile URL templates. Its email, phone, and domain handlers are placeholders, and its pivot-chain method does not yet generate relationships.
 
-### Python CLI Tools
+It does not implement the advertised 698-platform, 30-source, or 80+ endpoint coverage. Do not use those figures as descriptions of this code.
 
-**OMERTA** - Investigative search engine for cross-source correlation and digital identity discovery. Scans 698 platforms and 30 data sources with 80+ multi-search endpoints. See `omerta.py` or run `python omerta.py --help`
+The hosted product is available at [theosintvault.io/omerta](https://theosintvault.io/omerta).
 
-**OSINT Grid** - Public records directory indexing 4,600+ verified state and federal databases. Browser-native with client-side privacy. Supports all record types across all 50 states plus D.C. See `osint-grid.py` or run `python osint-grid.py --help`
+### OSINT Grid
 
-**Core Crawler** - Platform enumeration tool for username discovery. Sweeps 600+ social networks, developer platforms, forums, and niche communities. Supports category filtering and concurrent searches. See `core_crawler.py` or run `python core_crawler.py --help`
+The OSINT Grid web directory is available at [theosintvault.io/osint-grid](https://theosintvault.io/osint-grid). Its public catalog is maintained in the OSINT Grid application repository. This repository's Python file, if present, is not the hosted directory.
 
-### Browser-Native Web Tools
+### Core Crawler
 
-**Investigation Notebook** - Note Organizer for parsing unstructured investigation records into clean, intelligence-ready data. Automated data extraction, conflict flagging, multi-format document support, and seamless export workflows.
+The crawler source is in `core_crawler.py`. Its supported platforms and behavior are determined by the code and configuration in this repository. No platform-count claim is made here.
 
-**Report Composer** - Intelligence reporting tool for converting investigative findings into defensible documentation. Structured sections, multi-format export, and integrated vault workflow.
+## Web tools
 
-**Multi-Search Launcher** - Search aggregation tool for executing queries across multiple search engines and platforms simultaneously. Concurrent searching, configurable engines, and results aggregation.
+The OSINT Vault's web tools are accessed through [theosintvault.io](https://theosintvault.io). Their live interfaces and current functionality are documented on the site:
 
-**Google Dork Generator** - Query construction utility for assembling advanced Google search strings. Guided query building, investigation presets, batch execution, and pre-built dork library.
+- [Investigation Notebook](https://theosintvault.io/investigation-notebook)
+- [Report Composer](https://theosintvault.io/report-composer)
+- [Multi-Search Launcher](https://theosintvault.io/multi-search-launcher)
+- [Google Dork Generator](https://theosintvault.io/google-dork-generator)
+- [OSINT Bookmarklet Library](https://theosintvault.io/bookmarklets)
+- [TELLTALE](https://theosintvault.io/telltale)
+- [CLOCKEDF12](https://theosintvault.io/clockedf12)
 
-**OSINT Bookmarklet Library** - Collection of 60+ browser bookmarklets for metadata extraction and technical analysis. Covers page metadata, social footprints, email intelligence, DNS infrastructure, archive checks, image analysis, encoding transforms, and developer recon.
+## Running the Python tools
 
-## Documentation
-
-- `/docs/omerta.md` - Investigative search engine guide
-- `/docs/osint-grid.md` - Public records directory guide
-- `/docs/core-crawler.md` - Platform enumeration guide
-- `/docs/investigation-notebook.md` - Note organizer guide
-- `/docs/report-composer.md` - Intelligence reporting guide
-- `/docs/multi-search-launcher.md` - Multi-platform search guide
-- `/docs/google-dork-generator.md` - Dork construction guide
-- `/docs/osint-bookmarklet-library.md` - Bookmarklet collection guide
-- `osint-ai-indexing-framework.md` - Archive structure reference
-
-## Getting Started
-
-### Python Tools
-1. Clone the repository
-2. Run individual tools with --help flag for usage
-3. Export results in JSON or CSV format
-4. Integrate with reporting workflows
-
-### Web Tools
-Access all web-based tools directly from theosintvault.io
-
-## Integration
-
-All tools are designed for standalone use or integration into larger OSINT workflows. Python tools export to standard formats for compatibility with web tools and reporting systems.
+Clone the repository, install the dependencies listed in `pyproject.toml`, and check the individual script's help output before running it. The presence of a script or a URL template does not mean that a live provider integration is implemented.
 
 ## Verification
 
-All sources and platforms are verified prior to commit. Last validation: see `last_check.txt`
+Check each tool against its source code and live behavior. Do not treat a listed source, URL template, or planned integration as a verified working lookup.
 
 ## Maintenance
 
-Maintained by Nicole Hurey as part of The OSINT Vault.
+Maintained by The OSINT Vault.
 
-https://theosintvault.io
+[Project website](https://theosintvault.io)
