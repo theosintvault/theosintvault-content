@@ -24,13 +24,15 @@ The crawler source is in `core_crawler.py`. Its supported platforms and behavior
 
 The OSINT Vault's web tools are accessed through [theosintvault.io](https://theosintvault.io). Their live interfaces and current functionality are documented on the site:
 
-- [Investigation Notebook](https://theosintvault.io/investigation-notebook)
-- [Report Composer](https://theosintvault.io/report-composer)
-- [Multi-Search Launcher](https://theosintvault.io/multi-search-launcher)
-- [Google Dork Generator](https://theosintvault.io/google-dork-generator)
-- [OSINT Bookmarklet Library](https://theosintvault.io/bookmarklets)
-- [TELLTALE](https://theosintvault.io/telltale)
-- [CLOCKEDF12](https://theosintvault.io/clockedf12)
+- Investigation Notebook
+- Report Composer
+- Multi-Search Launcher
+- Google Dork Generator
+- OSINT Bookmarklet Library
+- TELLTALE
+- CLOCKEDF12
+
+Use the navigation on [the project website](https://theosintvault.io) to open each tool.
 
 ## Running the Python tools
 
