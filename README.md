@@ -4,11 +4,11 @@ This repository contains Python utilities and reference material used by The OSI
 
 ## Python tools
 
-### OMERTA prototype
+### OMERTA
 
-`omerta.py` is an early Python prototype. It checks usernames against a small set of hard-coded profile URL templates. Its email, phone, and domain handlers are placeholders, and its pivot-chain method does not yet generate relationships.
+The current OMERTA implementation is maintained in the dedicated [OMERTA repository](https://github.com/theosintvault/OMERTA). It provides a passive investigation engine for username profile checks, domain and IP metadata, email syntax and domain checks, and phone-number format validation.
 
-It does not implement the advertised 698-platform, 30-source, or 80+ endpoint coverage. Do not use those figures as descriptions of this code.
+The implementation reports observed results and does not claim identity verification or the previously advertised 698-platform, 30-source, or 80+ endpoint coverage. The earlier `omerta.py` file in this repository is a prototype and is not the current implementation.
 
 The hosted product is available at [theosintvault.io/omerta](https://theosintvault.io/omerta).
 
