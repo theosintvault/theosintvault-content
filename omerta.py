@@ -6,8 +6,7 @@ from typing import Dict, List, Set, Tuple
 
 class OmertaEngine:
     """
-    OMERTA: Investigative OSINT Search Engine
-    Cross-source correlation for digital identity discovery and investigative pivoting.
+    Legacy OMERTA prototype. The current engine is maintained in the dedicated OMERTA repository.
     """
     
     def __init__(self):
@@ -16,7 +15,7 @@ class OmertaEngine:
         self.verified_results = defaultdict(list)
         
     def _load_platform_manifest(self) -> Dict:
-        """Load 698 platform definitions and 30 data source endpoints."""
+        """Load a small hard-coded set of profile URL templates and placeholder labels."""
         return {
             "social": {
                 "twitter": "https://twitter.com/{}",
@@ -47,8 +46,8 @@ class OmertaEngine:
     
     async def correlate_identifier(self, identifier: str, identifier_type: str = "username") -> Dict:
         """
-        Correlate a single identifier across all platforms and data sources.
-        identifier_type: username, email, phone, domain, ip_address
+        Run the legacy prototype handler for one identifier type.
+        Only username URL checks are implemented. Other handlers are placeholders.
         """
         results = {
             "identifier": identifier,
@@ -97,24 +96,23 @@ class OmertaEngine:
         return hits
     
     async def _correlate_email(self, session: aiohttp.ClientSession, email: str, results: Dict) -> Dict:
-        """Correlate email across breach databases and email-indexed services."""
+        """Placeholder only. No email lookup is performed."""
         results["search_type"] = "email_correlation"
         return results
     
     async def _correlate_phone(self, session: aiohttp.ClientSession, phone: str, results: Dict) -> Dict:
-        """Correlate phone number across reverse lookup services."""
+        """Placeholder only. No phone lookup is performed."""
         results["search_type"] = "phone_correlation"
         return results
     
     async def _correlate_domain(self, session: aiohttp.ClientSession, domain: str, results: Dict) -> Dict:
-        """Correlate domain across registrar records, SSL certificates, and DNS history."""
+        """Placeholder only. No domain lookup is performed."""
         results["search_type"] = "domain_correlation"
         return results
     
     def build_pivot_chain(self, seed_identifier: str, depth: int = 2) -> Dict:
         """
-        Build investigative pivot chain from a single identifier.
-        Traces connections across linked profiles and associated records.
+        Return the current prototype pivot structure. No pivots or relationships are generated.
         """
         chain = {
             "seed": seed_identifier,
