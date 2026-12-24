@@ -1,35 +1,51 @@
-# OSINT Bookmarklet Library
+# The OSINT Vault Content Repository
 
-JavaScript bookmarklet functions and a Python catalog for extracting selected information from the page you are viewing.
+This repository contains Python utilities, legacy prototypes, and documentation snapshots used by The OSINT Vault. It is not the source repository for the hosted browser applications.
 
-## Included bookmarklets
+## Python code
 
-- Page title, URL, description, canonical URL, and language.
-- HTTP and HTTPS links.
-- Email address strings and common North American phone number strings in visible page text.
-- Page headings.
-- Image URLs, alternative text, and dimensions.
+### OMERTA
 
-The bookmarklets run against the page where you invoke them. Review the code before using a bookmarklet on a page that contains private or sensitive information.
+The current OMERTA implementation is maintained in the dedicated [OMERTA repository](https://github.com/theosintvault/OMERTA). It provides passive checks for username profile URLs, domain and IP metadata, email syntax and domain data, and phone-number format validation.
 
-## Install and inspect
+The older `omerta.py` file here is an unfinished prototype. Its email, phone, and domain handlers are placeholders, and its pivot method returns no relationships. Do not use it as the current engine.
 
-1. Clone this repository: `git clone https://github.com/theosintvault/osint-bookmarklet-library.git`.
-2. Open `bookmarklets.js` and inspect the function for the item you want to use.
-3. Import `createBookmarkletUrl` from the module and pass an ID returned by `listBookmarklets()`.
-4. Add the generated URL as a browser bookmark, then run it only on a page you are authorized to inspect.
+Live tool: https://theosintvault.io/omerta
 
-## Source files
+### OSINT Grid
 
-- `bookmarklets.js`: JavaScript bookmarklet definitions and URL builder.
-- `osint_bookmarklet_library.py`: Python catalog metadata.
-- `package.json`: JavaScript test configuration.
-- `tests/bookmarklets.test.js`: bookmarklet tests.
+The current catalog and Python search utility are maintained in [the OSINT Grid repository](https://github.com/theosintvault/osint-grid). Its committed catalog contains 3,694 entries, counted from the federal and state arrays.
 
-## Tests
+The `osint-grid.py` file here is an older prototype, not the current catalog or CLI.
 
-Run the JavaScript tests with:
+Live directory: https://theosintvault.io/osint-grid
 
-```sh
-npm test
-```
+### Core Crawler
+
+`core_crawler.py` is a Python prototype that checks a limited set of hard-coded username profile URL templates. It does not contain a 600+ platform catalog or a supported CLI.
+
+## Hosted browser tools
+
+The documentation snapshots in `docs/` describe live applications whose production frontend source is maintained outside this repository:
+
+- [Investigation Notebook](https://theosintvault.io/investigation-notebook)
+- [Report Composer](https://theosintvault.io/report-composer)
+- [Multi-Search Launcher](https://theosintvault.io/multi-search-launcher)
+- [Google Dork Generator](https://theosintvault.io/google-dork-generator)
+- [OSINT Bookmarklet Library](https://theosintvault.io/osint-bookmarklet-library)
+
+The similarly named Python files here are separate prototypes or utilities. They are not the frontend source for those hosted applications.
+
+## Repository contents
+
+- `core_crawler.py`: asynchronous username URL checks.
+- `omerta.py`: legacy OMERTA prototype.
+- `osint-grid.py`: legacy OSINT Grid prototype.
+- `investigation-notebook.py`: older Python text-processing prototype.
+- `report-composer.py`: older Python report-model prototype.
+- `google-dork-generator.py`: older Python query-generation utility.
+- `docs/`: documentation snapshots for hosted tools and local prototypes.
+- `index.md`: repository index.
+- `pyproject.toml`: Python project metadata.
+
+Review each source file before running it. Some prototypes do not expose a command-line interface.
