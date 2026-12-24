@@ -1,70 +1,51 @@
-# The OSINT Vault
+# The OSINT Vault Content Repository
 
-Machine-readable OSINT research archive with integrated investigation tools.
+This repository contains Python utilities and documentation snapshots used by The OSINT Vault. It is not the source repository for the hosted browser applications.
 
-## Python Command-Line Tools
-
-### OMERTA
-Investigative search engine for cross-source correlation and digital identity discovery. Scans 698 platforms and 30 data sources with 80+ multi-search endpoints.
-
-See `/docs/omerta.md` or run `python omerta.py --help`
-
-### OSINT Grid
-Public records directory indexing 4,600+ verified state and federal databases. Browser-native with client-side privacy. Supports all record types across all 50 states plus D.C.
-
-See `/docs/osint-grid.md` or run `python osint-grid.py --help`
+## Python code in this repository
 
 ### Core Crawler
-Platform enumeration tool for username discovery. Sweeps 600+ social networks, developer platforms, forums, and niche communities. Supports category filtering and concurrent searches.
 
-See `/docs/core-crawler.md` or run `python core_crawler.py --help`
+A Python prototype that checks configured username profile URL patterns with asynchronous HTTP requests. The current source defines a limited set of URL templates. It does not contain a verified 600-platform catalog or the CLI commands described in older documentation.
 
-## Browser-Native Web Tools
+Source: `core_crawler.py`
 
-### Investigation Notebook
-Note organizer for parsing unstructured investigation records into clean, intelligence-ready data. Automated extraction, conflict flagging, broad file support, and seamless export to PDF, DOCX, or TXT.
+### Legacy OMERTA prototype
 
-See `/docs/investigation-notebook.md` or visit https://theosintvault.io/investigation-notebook
+`omerta.py` is an older prototype. Its username checks use a small hard-coded set of URL templates. Email, phone, and domain handlers are placeholders, and its pivot-chain method returns an empty result. It is not the current OMERTA engine.
 
-### Report Composer
-Intelligence reporting tool for converting investigative findings into defensible documentation. Structured sections, multi-format export, and integrated workflow with other Vault tools.
+Current implementation: https://github.com/theosintvault/OMERTA
 
-See `/docs/report-composer.md` or visit https://theosintvault.io/report-composer
+Live tool: https://theosintvault.io/omerta
 
-### Multi-Search Launcher
-Search aggregation tool for executing investigative queries across multiple search engines and platforms simultaneously. Results collected from all sources at once.
+### OSINT Grid helper
 
-See `/docs/multi-search-launcher.md` or visit https://theosintvault.io/multi-search-launcher
+The current catalog and Python search utility are maintained in the dedicated repository:
 
-### Google Dork Generator
-Query construction utility for assembling advanced Google search strings. Supports 11 operators, 13 file types, investigation presets, batch execution, and pre-built dork library.
+https://github.com/theosintvault/osint-grid
 
-See `/docs/google-dork-generator.md` or visit https://theosintvault.io/google-dork-generator
+The committed catalog contains 3,694 entries, counted from the federal and state arrays.
 
-### OSINT Bookmarklet Library
-Collection of 60+ browser bookmarklets for metadata extraction and technical analysis. Covers page metadata, social footprints, email intelligence, DNS infrastructure, archive checks, image analysis, encoding transforms, and developer recon.
+## Hosted browser tools
 
-See `/docs/osint-bookmarklet-library.md` or visit https://theosintvault.io/osint-bookmarklet-library
+The following documentation files describe live applications whose production frontend source is maintained outside this repository:
 
-## Getting Started
+- Investigation Notebook: https://theosintvault.io/investigation-notebook
+- Report Composer: https://theosintvault.io/report-composer
+- Multi-Search Launcher: available through the website tool directory at https://theosintvault.io
+- Google Dork Generator: https://theosintvault.io/google-dork-generator
+- OSINT Bookmarklet Library: https://theosintvault.io/osint-bookmarklet-library
 
-1. Clone the repository for Python tools
-2. Run individual CLI tools with --help for usage information
-3. Access web-based tools directly from theosintvault.io
-4. Export results from any tool for integration into larger workflows
+The Python files with similar names in this repository are separate prototypes or utilities. They are not the source code for those hosted applications.
 
-## Documentation
+## Repository contents
 
-- `osint-ai-indexing-framework.md` - Archive structure and integration reference
-- `/docs/` - Comprehensive guides for all tools
-- `last_check.txt` - Most recent validation timestamp
+- `core_crawler.py`: asynchronous username URL checks.
+- `omerta.py`: legacy OMERTA prototype, not the current engine.
+- `investigation-notebook.py`: older Python text-processing prototype.
+- `report-composer.py`: older Python report-model prototype.
+- `google-dork-generator.py`: older Python query-generation utility.
+- `docs/`: documentation snapshots for the hosted tools and local prototypes.
+- `index.md`: this repository index.
 
-## Verification
-
-All sources and platforms are verified prior to commit. Last validation: see `last_check.txt`
-
-## Maintenance
-
-Maintained by Nicole Hurey as part of The OSINT Vault.
-
-https://theosintvault.io
+Check the dedicated repositories for current source code, tests, and release instructions.
