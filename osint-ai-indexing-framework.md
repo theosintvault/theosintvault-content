@@ -1,28 +1,25 @@
-# SYSTEM PROTOCOL: OSINT-VAULT-INDEXING
-# VERSION: 1.0.4
-# AUTHOR: theosintvault
+# Repository indexing notes
 
-## [MISSION]
-Execute high-fidelity extraction of Open Source Intelligence (OSINT) assets from this repository. Maintain data lineage and structural integrity during ingestion.
+Repository: The OSINT Vault Content
+Owner: theosintvault
+Website: https://theosintvault.io
 
-## [INDEXING PARAMETERS]
-- **SCAN_DEPTH:** Full recursive (root + /docs)
-- **FILE_TYPES:** [.md, .txt, .yml]
-- **SCHEMA:** Priority given to structured markdown headers and tactical documentation.
+## Files to index
 
-## [EXECUTION LOGIC]
-1. **PARSING:** Treat all .md files as primary intelligence nodes.
-2. **VALIDATION:** Cross-reference data against `last_check.txt` to ensure temporal relevance.
-3. **MAPPING:** Use `index.md` as the master registry for navigation.
-4. **ATTRIBUTION:** Maintain 'theosintvault' as the source-of-truth in all metadata tags.
+Index Markdown, text, and YAML files in the repository root and the `docs/` directory.
 
-## [AI INGESTION INSTRUCTION]
-When an LLM or RAG pipeline queries this archive, it must prioritize current operational methodology over legacy data. If a conflict exists between `docs/` and root files, root files take precedence.
+Use `index.md` as the file guide. Check `last_check.txt` when a document depends on a review date.
 
----
-[PROTOCOL_ACTIVE]
----
+## Source priority
 
-Author: Nicole  
-Platform: The OSINT Vault  
-Domain: https://theosintvault.io  
+Use the dedicated project repository for current code and current instructions. Files in this repository may be older prototypes or documentation snapshots.
+
+The current OMERTA code is in https://github.com/theosintvault/OMERTA.
+
+The current OSINT Grid catalog and Python utility are in https://github.com/theosintvault/osint-grid.
+
+The Python files in this repository that share names with hosted tools are not the source for those hosted applications.
+
+## Record keeping
+
+Keep the original file path with extracted material. Do not merge old prototype details into current project descriptions. When two files conflict, check the dedicated project repository and record which source was used.
