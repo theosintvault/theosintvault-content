@@ -32,7 +32,7 @@ The following documentation files describe live applications whose production fr
 
 - Investigation Notebook: https://theosintvault.io/investigation-notebook
 - Report Composer: https://theosintvault.io/report-composer
-- Multi-Search Launcher: available through the website tool directory at https://theosintvault.io
+- Multi-Search Launcher: https://theosintvault.io/multi-search-launcher
 - Google Dork Generator: https://theosintvault.io/google-dork-generator
 - OSINT Bookmarklet Library: https://theosintvault.io/osint-bookmarklet-library
 
