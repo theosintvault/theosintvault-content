@@ -106,7 +106,7 @@ class ReportComposer:
                 "source": item.get("source", ""),
                 "collected_date": item.get("date", datetime.now().isoformat()),
                 "verified_by": item.get("verified_by", "Analyst"),
-                "integrity_status": "verified"
+                "integrity_status": "not_assessed"
             }
             self.report_sections["evidence_chain"]["primary_evidence"].append(chain_link)
         
@@ -145,7 +145,7 @@ class ReportComposer:
                 "source_type": source.get("type", ""),
                 "source_url": source.get("url", ""),
                 "access_date": source.get("date", datetime.now().isoformat()),
-                "verification_status": "verified"
+                "verification_status": "not_assessed"
             })
         
         if secondary_sources:
@@ -155,7 +155,7 @@ class ReportComposer:
         return self.report_sections["sources_and_attribution"]
     
     def export_report(self, format: str = "json") -> str:
-        """Export report in JSON, DOCX, PDF, or Markdown format."""
+        """Export report in JSON, Markdown, or text format."""
         if format == "json":
             return json.dumps(self.report_sections, indent=2, default=str)
         
