@@ -1,52 +1,28 @@
 # Multi-Search Launcher
 
-The Multi-Search Launcher is a browser-native search aggregation tool designed to execute investigative queries across multiple search engines and platforms simultaneously. Developed and maintained by Nicole Hurey as part of The OSINT Vault, the launcher eliminates redundant searches by consolidating results from diverse sources in a single coordinated operation.
+> Note: This file describes the hosted Multi-Search Launcher. Its production frontend source is maintained outside this repository. The live tool runs at https://theosintvault.io/multi-search-launcher.
 
-Instead of manually opening multiple search engines and copying queries across tabs, investigators can launch comprehensive searches across all configured platforms with one click.
+The Multi-Search Launcher builds search URLs for a query and opens the selected services in browser tabs. It does not scrape those services or collect their result pages into one combined results view.
 
-## Core Capabilities and Features
+## What it does
 
-### Multi-Platform Concurrent Searching
-Executes the same query across multiple search engines, social networks, specialized databases, and threat intelligence platforms simultaneously, collecting results from all sources at once.
+- Accepts usernames, email addresses, domains, IP addresses, phone numbers, and keywords.
+- Applies query transformations for common identifier formats.
+- Lets you select which search platforms to open.
+- Supports saved presets and batch tab opening.
+- Includes controls for tab batches, launch delay, and referrer handling.
 
-### Configurable Search Engines
-Supports major search engines including Google, Bing, DuckDuckGo, Yandex, and Baidu, plus specialty searches for code repositories, domain records, email leaks, and social platforms.
+## Use
 
-### Query Customization
-Apply targeted filters including date ranges, domain restrictions, file type filters, and language specifications to refine searches across all engines at once.
+1. Enter an identifier or keyword.
+2. Select the search platforms.
+3. Review the query preview and launch settings.
+4. Open the selected searches in browser tabs.
 
-### Results Aggregation
-Collects findings from all search engines in a single view, allowing side-by-side comparison of results and identification of inconsistencies across sources.
+## Network behavior
 
-### Client-Side Operation
-All searches execute from your browser without routing queries through external proxies or logging services. Your search terms remain private.
+The page builds search URLs in the browser. When you launch a search, your browser connects to the selected third-party sites. Those sites receive the query and the request metadata available to them.
 
-### Batch Search Operations
-Queue multiple related queries for sequential execution, automating repetitive search tasks and variations.
-
-## Supported Search Platforms
-
-- Google, Bing, DuckDuckGo, Yandex, Baidu
-- GitHub code search
-- Shodan, Censys (infrastructure)
-- Have I Been Pwned (credentials)
-- Social media platforms
-- Archive.org (historical snapshots)
-- Domain registrars and WHOIS
-- Specialized threat intelligence feeds
-
-## Integration Points
-
-The Multi-Search Launcher feeds directly into:
-- Investigation Notebook for organizing results
-- Report Composer for evidence compilation
-- Bookmarklet Library for technical analysis of top results
-- Google Dork Generator for refined queries
-
-## Access
+## Live tool
 
 https://theosintvault.io/multi-search-launcher
-
-## Privacy Protection
-
-Searches originate from your local browser. No query logging, no tracking, no third-party analytics. Your investigation remains confidential.
