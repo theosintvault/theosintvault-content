@@ -1,64 +1,12 @@
-# OSINT Grid: Public Records Directory
+# OSINT Grid
 
-OSINT Grid is a browser-native public records directory for open-source intelligence gathering and investigative research. All indexing and search operations run client-side with zero data transmission to external servers.
+> Note: This file describes an older prototype in this repository. The current catalog, schema, Python CLI, and documentation are maintained in https://github.com/theosintvault/osint-grid. The live directory runs at https://theosintvault.io/osint-grid.
 
-## Overview
+The current OSINT Grid catalog contains 3,694 source entries: 63 federal entries and 3,631 entries across 51 state and district records. The count is calculated from the committed arrays in the dedicated repository's `data/sources.json`.
 
-OSINT Grid indexes 4,600+ verified public record portals across the United States. Instead of broken link aggregators or outdated resources, the Grid provides direct access to government and official public record databases.
+The older `osint-grid.py` file in this repository is a separate prototype. It is not the current catalog or the current CLI. Do not use its embedded source counts as current data.
 
-## Coverage
-
-- 51 state modules covering all 50 U.S. states and Washington D.C.
-- Dedicated federal agency databases
-- County and municipal public record access points
-- Hand-verified active sources only
-
-## Capabilities
-
-### Jurisdictional Coverage
-Complete state-by-state database mapping with individual state modules for granular research targeting specific locations.
-
-### Categorized Record Searching
-Search by record type across all jurisdictions:
-- Court filings
-- Property assessor records
-- Inmate lookups
-- Corporate business filings
-- Professional licenses
-- UCC filings
-- Voter registries
-- Sex offender registries
-- Vital records
-
-### Client-Side Privacy
-All search queries, locations, and research activities remain in the user's browser. No data routing to external servers. No stored records of searches.
-
-### Hand-Verified Reliability
-Eliminates paywalled aggregators, dead links, and registration traps by indexing only active, official databases maintained by government agencies.
-
-### Workflow Integration
-Works alongside OMERTA, multi-search launchers, dork generators, and reporting tools for end-to-end investigative workflows.
-
-## Access
-
-https://theosintvault.io/osint-grid
-
-## Usage
-
-1. Select state or federal agency module
-2. Choose record category
-3. Enter search parameters
-4. Access results directly from official sources
-5. Compile findings for reporting
-
-## Source Verification
-
-All indexed sources undergo continuous verification to ensure:
-- Active and functional links
-- Direct-to-source access (no intermediary paywalls)
-- Current database availability
-- Official government origin
-
-## Maintenance
-
-Maintained by Nicole Hurey as part of The OSINT Vault. Sources verified prior to indexing and updated regularly to reflect database changes.
+Current source and dataset:
+- Repository: https://github.com/theosintvault/osint-grid
+- Catalog: https://github.com/theosintvault/osint-grid/blob/main/data/sources.json
+- Live directory: https://theosintvault.io/osint-grid
