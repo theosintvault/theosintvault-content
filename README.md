@@ -1,49 +1,35 @@
-# The OSINT Vault Content Repository
+# OSINT Bookmarklet Library
 
-This repository contains Python utilities and reference material used by The OSINT Vault. It is a source and documentation repository, not the hosted application itself.
+JavaScript bookmarklet functions and a Python catalog for extracting selected information from the page you are viewing.
 
-## Python tools
+## Included bookmarklets
 
-### OMERTA
+- Page title, URL, description, canonical URL, and language.
+- HTTP and HTTPS links.
+- Email address strings and common North American phone number strings in visible page text.
+- Page headings.
+- Image URLs, alternative text, and dimensions.
 
-The current OMERTA implementation is maintained in the dedicated [OMERTA repository](https://github.com/theosintvault/OMERTA). It provides a passive investigation engine for username profile checks, domain and IP metadata, email syntax and domain checks, and phone-number format validation.
+The bookmarklets run against the page where you invoke them. Review the code before using a bookmarklet on a page that contains private or sensitive information.
 
-The implementation reports observed results and does not claim identity verification or the previously advertised 698-platform, 30-source, or 80+ endpoint coverage. The earlier `omerta.py` file in this repository is a prototype and is not the current implementation.
+## Install and inspect
 
-The hosted product is available at [theosintvault.io/omerta](https://theosintvault.io/omerta).
+1. Clone this repository: `git clone https://github.com/theosintvault/osint-bookmarklet-library.git`.
+2. Open `bookmarklets.js` and inspect the function for the item you want to use.
+3. Import `createBookmarkletUrl` from the module and pass an ID returned by `listBookmarklets()`.
+4. Add the generated URL as a browser bookmark, then run it only on a page you are authorized to inspect.
 
-### OSINT Grid
+## Source files
 
-The OSINT Grid web directory is available at [theosintvault.io/osint-grid](https://theosintvault.io/osint-grid). Its public catalog is maintained in the OSINT Grid application repository. This repository's Python file, if present, is not the hosted directory.
+- `bookmarklets.js`: JavaScript bookmarklet definitions and URL builder.
+- `osint_bookmarklet_library.py`: Python catalog metadata.
+- `package.json`: JavaScript test configuration.
+- `tests/bookmarklets.test.js`: bookmarklet tests.
 
-### Core Crawler
+## Tests
 
-The crawler source is in `core_crawler.py`. Its supported platforms and behavior are determined by the code and configuration in this repository. No platform-count claim is made here.
+Run the JavaScript tests with:
 
-## Web tools
-
-The OSINT Vault's web tools are accessed through [theosintvault.io](https://theosintvault.io). Their live interfaces and current functionality are documented on the site:
-
-- Investigation Notebook
-- Report Composer
-- Multi-Search Launcher
-- Google Dork Generator
-- OSINT Bookmarklet Library
-- TELLTALE
-- CLOCKEDF12
-
-Use the navigation on [the project website](https://theosintvault.io) to open each tool.
-
-## Running the Python tools
-
-Clone the repository, install the dependencies listed in `pyproject.toml`, and check the individual script's help output before running it. The presence of a script or a URL template does not mean that a live provider integration is implemented.
-
-## Verification
-
-Check each tool against its source code and live behavior. Do not treat a listed source, URL template, or planned integration as a verified working lookup.
-
-## Maintenance
-
-Maintained by The OSINT Vault.
-
-[Project website](https://theosintvault.io)
+```sh
+npm test
+```
