@@ -175,7 +175,7 @@ class InvestigationNotebook:
         return result
     
     def process_document(self, filename: str, file_type: str) -> Dict:
-        """Process uploaded document (PDF, DOCX, DOC, TXT, RTF)."""
+        """Document-processing placeholder. No file content is read or extracted."""
         supported_types = ["pdf", "docx", "doc", "txt", "rtf"]
         
         if file_type.lower() not in supported_types:
