@@ -1,29 +1,17 @@
-# Platform Architecture
+# Repository notes
 
-## Core Components
+This repository contains Python prototypes, documentation snapshots, and supporting files for The OSINT Vault.
 
-The OSINT Vault consists of:
+The hosted browser tools run from a separate website workspace. The Python files here are not their frontend source.
 
-1. Multi-Search Launcher
-2. Bookmarklet Library
-3. Intelligence Report Composer
-4. Tool Categorization Framework
+## Current code locations
 
-## Execution Model
+- The current OMERTA engine is in the OMERTA repository.
+- The current OSINT Grid catalog and Python CLI are in the OSINT Grid repository.
+- The other Python files in this repository are older utilities or prototypes.
 
-All investigation workflows follow:
+## Data handling
 
-Search → Pivot → Analyze → Document
+Check each tool before using it. The files do not all have the same behavior. Some read local files; others make requests to public websites.
 
-## Data Handling Model
-
-- Client-side processing where possible
-- No persistent tracking
-- Structured export formats
-- Repeatable investigation logic
-
-## Platform Philosophy
-
-Clarity over noise.
-Structure over chaos.
-Repeatable methodology over improvisation.
+Do not treat an old prototype or a documentation snapshot as proof that a feature exists in a hosted tool.
