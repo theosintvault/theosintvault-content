@@ -10,7 +10,7 @@ REQUEST_TIMEOUT = 8
 
 class CoreCrawlerEngine:
     """
-    Core Crawler: Platform enumeration and user discovery across 600+ sites.
+    Core Crawler: Configured profile URL checks across supported sites.
     Targets social networks, development platforms, professional services, forums, and niche communities.
     """
 
