@@ -6,8 +6,7 @@ from collections import defaultdict
 
 class OSINTGridEngine:
     """
-    OSINT Grid: Public Records Directory
-    Browser-native index of 4,600+ verified state and federal public record portals.
+    Legacy OSINT Grid prototype. The current catalog and CLI are maintained in the dedicated osint-grid repository.
     """
     
     def __init__(self):
