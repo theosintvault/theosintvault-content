@@ -5,8 +5,7 @@ from datetime import datetime
 
 class GoogleDorkGenerator:
     """
-    Google Dork Generator: Query Construction Utility
-    Assembles precision search strings for advanced web intelligence.
+    Builds Google search queries from operators and preset templates.
     """
     
     def __init__(self):
@@ -17,7 +16,7 @@ class GoogleDorkGenerator:
         self.generated_queries = []
         
     def _load_operators(self) -> Dict:
-        """Load advanced search operators."""
+        """Load supported Google search operators."""
         return {
             "site": {
                 "description": "Restrict search to specific domain",
@@ -119,7 +118,7 @@ class GoogleDorkGenerator:
         }
     
     def _load_dork_library(self) -> List[Dict]:
-        """Load verified example dorks."""
+        """Load example search queries."""
         return [
             {
                 "category": "admin_panels",
